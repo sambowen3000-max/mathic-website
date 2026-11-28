@@ -24,6 +24,12 @@
   Referrer-Policy: no-referrer
   Content-Security-Policy: script-src 'self'; connect-src 'self' https://vpycxybvsnrkmqvtlpok.supabase.co
 
+# TRIAL-EMAIL-1: the unsubscribe page has a token in its URL: never cached, no referrer, no analytics.
+/unsubscribe
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+  Content-Security-Policy: script-src 'self'; connect-src 'self' https://vpycxybvsnrkmqvtlpok.supabase.co
+
 # PERF-4b: self-hosted fonts never change under the same name.
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable

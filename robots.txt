@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /auth/
+Disallow: /unsubscribe
 
 Sitemap: https://mathic.app/sitemap.xml
