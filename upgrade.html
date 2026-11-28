@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Mathic Premium — open Mathic on your iPhone or iPad</title>
+  <!-- PERF-4b: fonts served from mathic.app (Fraunces and DM Sans, SIL Open Font Licence), not Google Fonts -->
+  <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/fraunces-latin.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+    @font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 100 1000; font-display: swap; src: url('/fonts/dm-sans-latin.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  </style>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png?v=2" sizes="96x96" />
+  <link rel="shortcut icon" href="/favicon.ico?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+  <meta name="theme-color" content="#4F46E5" />
+  <style>
+    :root { --brand: #534AB7; --brand-light: #ede9ff; --brand-dark: #3d3688; --text: #1a1523; --text-muted: #6b6580; --white: #ffffff; --off-white: #faf9ff; --error: #b3261e; --ok: #1f7a4d; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--off-white); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+    nav { background: rgba(250,249,255,0.92); border-bottom: 1px solid rgba(83,74,183,0.08); padding: 0 24px; }
+    .nav-inner { max-width: 480px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .nav-logo { font-family: 'Fraunces', serif; font-weight: 900; font-size: 1.5rem; color: var(--brand); text-decoration: none; }
+    main { flex: 1; display: flex; align-items: flex-start; justify-content: center; padding: 48px 24px 80px; }
+    .card { width: 100%; max-width: 480px; background: var(--white); border: 1px solid rgba(83,74,183,0.1); border-radius: 16px; padding: 32px 28px; }
+    .page-label { display: inline-block; background: var(--brand-light); color: var(--brand); font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 14px; border-radius: 100px; margin-bottom: 16px; }
+    h1 { font-family: 'Fraunces', serif; font-size: 1.8rem; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 8px; }
+    p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; }
+    label { display: block; font-weight: 600; font-size: 0.875rem; margin: 16px 0 6px; }
+    input { width: 100%; font: inherit; font-size: 1rem; padding: 12px 14px; border: 1.5px solid rgba(83,74,183,0.25); border-radius: 10px; background: var(--white); color: var(--text); }
+    input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-light); }
+    button { width: 100%; margin-top: 24px; font: inherit; font-weight: 600; font-size: 1rem; padding: 14px; min-height: 48px; border: 0; border-radius: 10px; background: var(--brand); color: var(--white); cursor: pointer; }
+    button:hover { background: var(--brand-dark); }
+    button:disabled { opacity: 0.6; cursor: default; }
+    .msg { margin-top: 14px; font-size: 0.9rem; min-height: 1.4em; }
+    .msg.error { color: var(--error); }
+    .ok h1 { color: var(--ok); }
+    .small { font-size: 0.85rem; }
+    .small a { color: var(--brand); font-weight: 600; }
+    [hidden] { display: none !important; }
+    .qr { display: block; width: 180px; height: 180px; margin: 4px auto 16px; }
+    .btn { display: block; text-align: center; text-decoration: none; margin-top: 8px; font-weight: 600; font-size: 1rem; padding: 14px; min-height: 48px; border-radius: 10px; background: var(--brand); color: var(--white); }
+    .btn:hover { background: var(--brand-dark); }
+    .on-phone { display: none; }
+    @media (hover: none) and (pointer: coarse) { .on-phone { display: block; } .on-computer { display: none; } }
+    footer { background: #1a1523; color: rgba(255,255,255,0.5); padding: 24px; text-align: center; font-size: 0.82rem; }
+    footer a { color: rgba(255,255,255,0.6); text-decoration: none; margin: 0 12px; display: inline-flex; align-items: center; min-height: 44px; }
+  </style>
+</head>
+<body>
+  <!-- TRIAL-EMAIL-1 (Sam, 28 Nov 2026): where https://mathic.app/upgrade lands when it does not open the app:
+       on a computer, or on an iPhone or iPad where the link opened in a browser. On a device with Mathic
+       installed the link opens the app's Premium screen instead (Universal Link). Premium is bought only in the app. -->
+  <nav><div class="nav-inner"><a class="nav-logo" href="/">Mathic</a></div></nav>
+
+  <main>
+    <section class="card">
+      <span class="page-label">Mathic Premium</span>
+      <h1>Premium is bought in the app</h1>
+
+      <div class="on-computer">
+        <p>Open Mathic on your iPhone or iPad, then go to <strong>Settings</strong> and tap <strong>Upgrade to Premium</strong>. Or point your phone’s camera at this code:</p>
+        <svg class="qr" role="img" aria-label="QR code that opens Mathic Premium on your iPhone or iPad" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 174 174" class="segno"><path transform="scale(6)" class="qrline" stroke="#1a1523" d="M2 2.5h7m1 0h1m1 0h1m1 0h2m1 0h2m1 0h7m-25 1h1m5 0h1m2 0h6m3 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h2m2 0h2m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m1 0h1m7 0h1m1 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h4m2 0h3m-17 1h1m3 0h1m1 0h5m1 0h1m4 0h5m2 0h1m-25 1h1m1 0h1m5 0h2m1 0h3m1 0h2m3 0h2m1 0h1m-24 1h1m4 0h6m1 0h1m1 0h4m1 0h1m1 0h2m-22 1h1m2 0h2m1 0h1m1 0h4m1 0h1m4 0h2m1 0h2m-22 1h3m1 0h1m1 0h1m2 0h2m2 0h1m1 0h3m1 0h4m-25 1h2m1 0h2m2 0h1m1 0h2m1 0h2m1 0h1m1 0h1m2 0h1m2 0h1m-21 1h1m2 0h4m1 0h2m2 0h1m3 0h4m-21 1h1m4 0h3m1 0h2m3 0h2m1 0h2m1 0h2m-24 1h3m3 0h1m1 0h2m2 0h1m3 0h7m-15 1h4m1 0h2m1 0h1m3 0h1m-21 1h7m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m-21 1h1m5 0h1m2 0h4m1 0h1m1 0h1m3 0h5m-25 1h1m1 0h3m1 0h1m1 0h3m1 0h1m3 0h7m-23 1h1m1 0h3m1 0h1m4 0h1m1 0h1m1 0h1m1 0h3m2 0h3m-25 1h1m1 0h3m1 0h1m2 0h5m1 0h1m1 0h2m2 0h1m1 0h1m-24 1h1m5 0h1m3 0h2m3 0h1m1 0h7m-24 1h7m1 0h2m2 0h1m2 0h1m2 0h1m3 0h3"/></svg>
+      </div>
+
+      <div class="on-phone">
+        <p>Tap the button to open Mathic on the Premium screen. If nothing happens, open Mathic, go to <strong>Settings</strong> and tap <strong>Upgrade to Premium</strong>.</p>
+        <a class="btn" href="mathic://upgrade">Open Mathic</a>
+      </div>
+
+      <p class="small" style="margin-top:20px">Premium unlocks every topic in your child’s school year, for up to 5 children. It is bought through Apple, inside the app. Need a hand? Email <a href="mailto:hello@mathic.app">hello@mathic.app</a>.</p>
+    </section>
+  </main>
+
+  <footer><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/help">Help</a></footer>
+</body>
+</html>
