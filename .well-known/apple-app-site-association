@@ -5,8 +5,12 @@
       {
         "appIDs": ["39F93B57AF.com.mathicapp.mathic"],
         "appID": "39F93B57AF.com.mathicapp.mathic",
-        "paths": ["/auth/*"],
-        "components": [{ "/": "/auth/*", "comment": "MA-292 / S14-14: account email links open Mathic" }]
+        "paths": ["/auth/*", "/upgrade", "/upgrade/"],
+        "components": [
+          { "/": "/auth/*", "comment": "MA-292 / S14-14: account email links open Mathic" },
+          { "/": "/upgrade", "comment": "TRIAL-EMAIL-1: the free-week email button opens the Premium screen" },
+          { "/": "/upgrade/", "comment": "TRIAL-EMAIL-1" }
+        ]
       }
     ]
   }
