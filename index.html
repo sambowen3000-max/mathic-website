@@ -531,6 +531,7 @@
     .waitlist input:focus { outline: 3px solid rgba(83,74,183,0.35); border-color: var(--brand); }
     .waitlist .btn-primary { justify-content: center; width: 100%; min-height: 48px; }
     .modal-card .wl-consent { font-size: 0.85rem; margin: 0; text-align: center; }
+    .modal-card .wl-consent a { color: inherit; text-decoration: underline; }
     .modal-card .wl-status { margin: 0; text-align: center; font-weight: 700; color: var(--brand); min-height: 1.2em; }
     .modal-card .wl-status.err { color: #B42318; }
     .btn-link { background: none; border: 0; color: var(--text-muted); font: inherit; font-weight: 600; margin-top: 14px; padding: 10px 16px; min-height: 44px; cursor: pointer; }
@@ -1058,7 +1059,7 @@
         <label for="wl-email" class="sr-only">Email address</label>
         <input id="wl-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email address" maxlength="254" required>
         <button type="submit" class="btn-primary">Tell me when Mathic launches</button>
-        <p class="wl-consent">For parents and carers. We'll email you once, when Mathic is live on the App Store, then delete your address.</p>
+        <p class="wl-consent">For parents and carers. We'll email you once, when Mathic is live on the App Store, then delete your address. To be removed before launch, email <a href="mailto:privacy@mathic.app">privacy@mathic.app</a>.</p>
         <p class="wl-status" role="status" aria-live="polite"></p>
       </form>
       <button type="button" class="btn-link" data-close>Close</button>
