@@ -81,7 +81,7 @@
   <main class="content">
     <div class="page-label">Legal</div>
     <h1>Privacy Policy</h1>
-    <p class="meta">Last updated: November 2026 &nbsp;·&nbsp; Effective: November 2026</p>
+    <p class="meta">Last updated: December 2026 &nbsp;·&nbsp; Effective: November 2026</p>
 
     <div class="highlight-box">
       <p>Mathic is a children's educational app. We take your family's privacy extremely seriously. This policy explains exactly what we collect, why we collect it, and how it is protected. <strong>All emails and communications go to the parent account holder — never to the child.</strong></p>
@@ -116,17 +116,17 @@
     <ul>
       <li>Device type and operating system version</li>
       <li>App version</li>
-      <li>Crash reports (via Sentry — anonymised)</li>
-      <li>Usage analytics (via PostHog — anonymised and aggregated)</li>
+      <li>Error reports (via Sentry — what went wrong and where in the app it happened)</li>
+      <li>Usage analytics (via PostHog — for example, which questions were attempted, whether answers were right and time taken)</li>
     </ul>
 
     <h2>3. How we use your data</h2>
     <ul>
       <li>To provide the Mathic app and track your child's learning progress</li>
-      <li>To send transactional emails (subscription confirmations, password resets, and a note when your free trial ends)</li>
+      <li>To send transactional emails (password resets and a note when your free trial ends)</li>
       <li>If you join the launch waitlist on mathic.app (with your consent): to email you once, when Mathic is live on the App Store</li>
       <li>Only with your consent (an unticked box at sign-up, or Settings → Emails in the app): to send you occasional emails with news, tips and offers about Mathic. We never send marketing to children. You can withdraw consent at any time in Settings → Emails, or with the unsubscribe link in any of these emails. We keep a record of your choice and when you made it, and delete it with your account.</li>
-      <li>To improve the app based on aggregated, anonymised usage patterns</li>
+      <li>To improve the app based on usage patterns</li>
       <li>To comply with legal obligations</li>
     </ul>
     <p>We do not use your data for advertising. We do not sell your data to third parties. We do not use your data to train AI models.</p>
@@ -154,11 +154,13 @@
     <p>We use the following third-party services to operate Mathic:</p>
     <ul>
       <li><strong>Supabase</strong> — database and authentication (EU data centres)</li>
-      <li><strong>Apple App Store</strong> — iOS app distribution and in-app payments</li>
-      <li><strong>RevenueCat</strong> — manages in-app subscription status for Apple purchases</li>
+      <li><strong>Cloudflare</strong> — hosts mathic.app and manages its domain records. It can see your IP address and the pages you request</li>
+      <li><strong>Apple</strong> — iOS app distribution, in-app payments and Sign in with Apple</li>
+      <li><strong>Google</strong> — when you use Google sign-in, Google knows you’re signing in to Mathic. It shares your Google account ID, email address and, if available, your name and profile photo link</li>
+      <li><strong>RevenueCat</strong> — manages in-app subscription status for Apple purchases and processes your account ID and purchase history in the United States</li>
       <li><strong>Resend</strong> — email delivery (account emails, and news, tips and offers if you choose them)</li>
-      <li><strong>PostHog</strong> — anonymous usage analytics (EU), with a new random ID each time the app opens: never an account ID, name, email address, device details or location</li>
-      <li><strong>Sentry</strong> — anonymised crash reporting</li>
+      <li><strong>PostHog</strong> — usage analytics (EU). Each time the app starts, a new random ID links events from that visit. PostHog receives details such as school year group, quiz results, app version, operating system name and screen size. It does not receive your account ID, name or email address</li>
+      <li><strong>Sentry</strong> — error and performance reporting. Mathic removes the user, device, operating system and language fields from error reports before sending them</li>
       <li><strong>Zoho Mail</strong> — our support and privacy inbox (hello@ and privacy@mathic.app), in Zoho's EU data centre</li>
       <li><strong>Tally</strong> — feedback forms for families taking part in our pre-launch test (EU data storage)</li>
     </ul>
